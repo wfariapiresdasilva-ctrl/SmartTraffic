@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SmartTraffic</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<h2>Dashboard SmartTraffic</h2>
+<canvas id="chart" width="800" height="400"></canvas>
+<script>
+async function loadData(){
+  const res = await fetch('/api/agg');
+  const json = await res.json();
+  if(json.error){ alert(json.error); return; }
+  const labels = json.map(x=>x.location);
+  const avg_speed = json.map(x=>x.avg_speed);
+  const max_flow = json.map(x=>x.max_flow);
+  const avg_occupancy = json.map(x=>x.avg_occupancy);
+  const ctx = document.getElementById('chart').getContext('2d');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [
+        { label: 'Velocidade Média (km/h)', data: avg_speed },
+        { label: 'Fluxo Máximo (veh/min)', data: max_flow },
+        { label: 'Ocupação Média', data: avg_occupancy }
+      ]
+    }
+  });
+}
+loadData();
+</script>
+</body>
+</html>
