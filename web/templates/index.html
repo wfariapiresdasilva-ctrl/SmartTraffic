@@ -1,36 +1,82 @@
-<!doctype html>
-<html>
+<!DOCTYPE html>
+<html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<title>SmartTraffic</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <title>SmartTraffic Dashboard</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+        .card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 200px;
+            font-size: 18px;
+        }
+        .graphs {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+        #update-btn {
+            display: block;
+            margin: 0 auto 30px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+        #update-btn:hover {
+            background-color: #45a049;
+        }
+    </style>
 </head>
 <body>
-<h2>Dashboard SmartTraffic</h2>
-<canvas id="chart" width="800" height="400"></canvas>
-<script>
-async function loadData(){
-  const res = await fetch('/api/agg');
-  const json = await res.json();
-  if(json.error){ alert(json.error); return; }
-  const labels = json.map(x=>x.location);
-  const avg_speed = json.map(x=>x.avg_speed);
-  const max_flow = json.map(x=>x.max_flow);
-  const avg_occupancy = json.map(x=>x.avg_occupancy);
-  const ctx = document.getElementById('chart').getContext('2d');
-  new Chart(ctx, {
-    type: 'bar',
-    data: {
-      labels: labels,
-      datasets: [
-        { label: 'Velocidade Média (km/h)', data: avg_speed },
-        { label: 'Fluxo Máximo (veh/min)', data: max_flow },
-        { label: 'Ocupação Média', data: avg_occupancy }
-      ]
-    }
-  });
-}
-loadData();
-</script>
+    <h1>SmartTraffic Dashboard</h1>
+
+    <!-- Cards dos indicadores -->
+    <div class="cards">
+        <div class="card">Velocidade Média: {{ avg_speed }} km/h</div>
+        <div class="card">Fluxo Máximo: {{ max_flow }} veículos</div>
+        <div class="card">Ocupação Média: {{ avg_occupancy }}</div>
+    </div>
+
+    <!-- Botão para atualizar dados -->
+    <form method="post">
+        <button id="update-btn" type="submit">Atualizar Dados</button>
+    </form>
+
+    <!-- Gráficos Plotly -->
+    <div class="graphs">
+        <div id="speed-graph"></div>
+        <div id="flow-graph"></div>
+        <div id="occupancy-graph"></div>
+    </div>
+
+    <script>
+        // Renderizar gráficos usando Plotly
+        Plotly.newPlot('speed-graph', JSON.parse('{{ speed_graph | safe }}'));
+        Plotly.newPlot('flow-graph', JSON.parse('{{ flow_graph | safe }}'));
+        Plotly.newPlot('occupancy-graph', JSON.parse('{{ occupancy_graph | safe }}'));
+    </script>
 </body>
 </html>

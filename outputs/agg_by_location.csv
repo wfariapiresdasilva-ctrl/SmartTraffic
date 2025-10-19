@@ -1,0 +1,4 @@
+location,avg_speed,max_flow,avg_occupancy
+A,50,200,0.5
+B,40,150,0.6
+C,60,300,0.4

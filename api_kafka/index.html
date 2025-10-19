@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html ng-app="kafkaApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Monitor Kafka Spark</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="MainCtrl">
+    <h2>Monitoramento de Mensagens - Kafka + Spark</h2>
+    <input ng-model="mensagem" placeholder="Digite uma mensagem">
+    <button ng-click="enviar()">Enviar</button>
+
+    <h3>Mensagens Enviadas:</h3>
+    <ul>
+        <li ng-repeat="msg in mensagens">{{msg}}</li>
+    </ul>
+
+    <script>
+        angular.module('kafkaApp', [])
+        .controller('MainCtrl', function($scope) {
+            $scope.mensagens = [];
+            $scope.enviar = function() {
+                $scope.mensagens.push($scope.mensagem);
+                $scope.mensagem = '';
+            };
+        });
+    </script>
+</body>
+</html>
